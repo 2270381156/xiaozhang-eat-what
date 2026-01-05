@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "食物盲盒",
+  "usingComponents": {
+    "dish-card": "/components/dish-card/index"
+  }
+}

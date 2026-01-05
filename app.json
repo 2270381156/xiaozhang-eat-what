@@ -1,0 +1,19 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/pick/index",
+    "pages/preferences/index",
+    "pages/history/index",
+    "pages/menu-editor/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "小张今天吃什么",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTextStyle": "black",
+    "backgroundTextStyle": "light"
+  },
+  "sitemapLocation": "sitemap.json",
+  "navigateToMiniProgramAppIdList": [
+    "wxde8ac0a21135c07d"
+  ]
+}

@@ -1,0 +1,23 @@
+<view class="card dish-card">
+  <view class="dish-header">
+    <text class="emoji">{{dish.emoji}}</text>
+    <text class="name">{{dish.name}}</text>
+  </view>
+  <view class="meta">
+    <text class="cuisine">{{dish.cuisine}}</text>
+    <view class="right-meta">
+      <text class="health" wx:if="{{dish.healthScore}}">健康:{{dish.healthScore}}</text>
+      <text class="price">¥{{dish.price}}</text>
+    </view>
+  </view>
+  
+  <view class="tags">
+    <block wx:for="{{dish.tags}}" wx:key="*this">
+      <text class="tag">{{item}}</text>
+    </block>
+  </view>
+
+  <view class="order-btn" catchtap="goToMeituan">
+    <text>去美团点这个 🛵</text>
+  </view>
+</view>

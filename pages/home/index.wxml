@@ -1,0 +1,109 @@
+<view class="container">
+  <!-- 顶部标题 -->
+  <view class="page-title">食物轮盘</view>
+
+  <!-- 熊的形象 (用文字或简单图形代替) -->
+  <view class="bear-section {{spinning ? 'spinning' : ''}}">
+    <view class="bear-face">
+      <view class="ear left"></view>
+      <view class="ear right"></view>
+      <view class="face">
+        <view class="eye left {{bearEyesClosed ? 'eye-closed' : ''}}"></view>
+        <view class="eye right {{bearEyesClosed ? 'eye-closed' : ''}}"></view>
+        <view class="nose"></view>
+        <view class="mouth"></view>
+        <view class="tongue"></view>
+      </view>
+      <view class="hand left"></view>
+      <view class="hand right"></view>
+    </view>
+  </view>
+
+  <!-- 转盘区域 -->
+  <view class="wheel-wrapper">
+    <view class="wheel-container">
+      <view class="wheel-main" animation="{{animationData}}" style="{{wheelStyle}}; transform: rotate({{initialRotation}}deg);">
+        <!-- 文字项:沿半径方向,左侧朝向圆心 -->
+        <view
+          class="wheel-item"
+          wx:for="{{items}}"
+          wx:key="*this"
+          style="transform: rotate({{(index + 0.5) * (360 / items.length)}}deg);"
+        >
+          <view class="item-text-wrapper">
+            <text class="item-text">{{item}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 中心指针(箭头指向上方) -->
+      <view class="wheel-pointer" bindtap="startSpin">
+        <view class="pointer-circle">
+          <view class="inner-circle"></view>
+          <view class="pointer-arrow"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 编辑菜单 -->
+    <view class="edit-menu" bindtap="editMenu">
+      <text>编辑菜单</text>
+    </view>
+  </view>
+
+  <!-- 底部标签区域 -->
+  <view class="tags-section">
+    <view class="tag-btn {{item.active ? 'active-tag' : ''}}" wx:for="{{menuTags}}" wx:key="id" bindtap="switchMenuTag" data-id="{{item.id}}">
+      <text class="tag-icon">{{item.icon}}</text>
+      <text>{{item.name}}</text>
+      <text wx:if="{{item.tag}}" class="mini-tag">{{item.tag}}</text>
+    </view>
+  </view>
+
+  <!-- 外部应用跳转 -->
+  <view class="external-apps">
+    <view class="app-card taobao" bindtap="openTaobao">
+      <text class="app-icon">🛍️</text>
+      <view class="app-info">
+        <text class="app-name">淘宝闪购</text>
+        <text class="app-desc">超值好物</text>
+      </view>
+    </view>
+    <view class="app-card meituan" bindtap="openMeituan">
+      <text class="app-icon">🥡</text>
+      <view class="app-info">
+        <text class="app-name">美团外卖</text>
+        <text class="app-desc">极速送达</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 结果弹窗 -->
+  <view class="result-overlay {{showResult ? 'show' : ''}}" bindtap="hideResult"></view>
+  <view class="result-popup {{showResult ? 'show' : ''}}">
+    <view class="result-icon">🎉</view>
+    <view class="result-label">今天就吃</view>
+    <view class="result-text">{{resultItem}}</view>
+    <view class="result-btn" bindtap="hideResult">好的！</view>
+  </view>
+
+  <!-- 底部导航栏 (模拟) -->
+  <view class="bottom-tab-bar">
+    <view class="tab-bar-item active" bindtap="switchNav" data-name="食物轮盘">
+      <text class="icon-text">🎰</text>
+      <text>食物轮盘</text>
+    </view>
+    <view class="tab-bar-item" bindtap="switchNav" data-name="吃喝玩乐">
+      <text class="icon-text">🎉</text>
+      <text>吃喝玩乐</text>
+    </view>
+    <view class="tab-bar-item" bindtap="switchNav" data-name="食物盲盒">
+      <text class="icon-text">🎁</text>
+      <text>食物盲盒</text>
+    </view>
+    <view class="tab-bar-item" bindtap="switchNav" data-name="选择自由">
+      <text class="icon-text">✅</text>
+      <text>选择自由</text>
+    </view>
+  </view>
+</view>

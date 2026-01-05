@@ -1,0 +1,63 @@
+<view class="container">
+  <view class="card">
+    <text class="section-title">口味偏好 (点击选择)</text>
+    <view class="tag-group">
+      <view 
+        wx:for="{{cuisineOptions}}" 
+        wx:key="*this" 
+        class="tag-btn {{tools.includes(likeCuisines, item) ? 'active' : ''}}"
+        bindtap="toggleCuisine"
+        data-value="{{item}}"
+      >
+        {{item}}
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <text class="section-title">忌口标签 (点击选择)</text>
+    <view class="tag-group">
+      <view 
+        wx:for="{{avoidOptions}}" 
+        wx:key="*this" 
+        class="tag-btn {{tools.includes(avoidTags, item) ? 'active' : ''}}"
+        bindtap="toggleAvoid"
+        data-value="{{item}}"
+      >
+        {{item}}
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <text class="section-title">最低健康度：{{minHealthScore}}分</text>
+    <view class="slider-row">
+      <text class="label">放纵</text>
+      <slider class="flex-1" min="1" max="5" step="1" value="{{minHealthScore}}" bindchange="onHealthChange" activeColor="#88d8b0"/>
+      <text class="label">养生</text>
+    </view>
+    <text class="hint">1分=高热量/油炸，5分=轻食/水煮</text>
+  </view>
+
+  <view class="card">
+    <text class="section-title">辣度容忍度：{{spicyTolerance}}</text>
+    <slider min="0" max="3" step="1" value="{{spicyTolerance}}" bindchange="onSpicyChange" activeColor="#ff6b6b"/>
+    <text class="hint">0=不辣，3=特辣</text>
+  </view>
+
+  <view class="card">
+    <text class="section-title">预算上限（¥）：{{maxBudget}}</text>
+    <slider min="10" max="100" step="5" value="{{maxBudget}}" bindchange="onBudgetChange" activeColor="#ffd93d"/>
+  </view>
+
+  <view class="actions">
+    <button class="btn primary" bindtap="savePrefs">保存偏好</button>
+    <button class="btn ghost" bindtap="backHome">返回首页</button>
+  </view>
+</view>
+
+<wxs module="tools">
+module.exports.includes = function(arr, item) {
+  return arr.indexOf(item) > -1;
+}
+</wxs>

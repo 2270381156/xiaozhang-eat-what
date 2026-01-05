@@ -1,0 +1,68 @@
+<view class="container">
+  <view class="header">
+    <view class="title">🎁 神秘盲盒</view>
+    <view class="subtitle">{{currentMenuName}} - 翻开卡片，选择3个美食</view>
+    <view class="counter">已选择：{{selectedCount}} / 3</view>
+  </view>
+
+  <!-- 菜单标签 -->
+  <view class="menu-tags">
+    <view 
+      class="menu-tag {{currentMenuId === item.id ? 'active' : ''}}" 
+      wx:for="{{menuTags}}" 
+      wx:key="id" 
+      bindtap="switchMenu" 
+      data-id="{{item.id}}"
+    >
+      {{item.icon}} {{item.name}}
+    </view>
+  </view>
+
+  <!-- 盲盒网格 -->
+  <view class="blindbox-grid">
+    <view 
+      class="blindbox-card {{item.flipped ? 'flipped' : ''}} {{item.selected ? 'selected' : ''}}" 
+      wx:for="{{cards}}" 
+      wx:key="index"
+      bindtap="toggleCard"
+      data-index="{{index}}"
+    >
+      <view class="card-inner">
+        <view class="card-front">
+          <view class="icon">🎁</view>
+          <view class="text">神秘盒子</view>
+        </view>
+        <view class="card-back">
+          <view class="emoji">{{item.emoji}}</view>
+          <view class="name">{{item.name}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="actions">
+    <button class="btn btn-reset" bindtap="resetBlindbox">🔄 重置</button>
+    <button class="btn btn-start" bindtap="startGame" disabled="{{selectedCount !== 3}}">🎮 开始游戏</button>
+  </view>
+
+  <!-- 底部导航栏 -->
+  <view class="bottom-tab-bar">
+    <view class="tab-bar-item" bindtap="switchNav" data-name="食物轮盘">
+      <text class="icon-text">🎰</text>
+      <text>食物轮盘</text>
+    </view>
+    <view class="tab-bar-item" bindtap="switchNav" data-name="吃喝玩乐">
+      <text class="icon-text">🎉</text>
+      <text>吃喝玩乐</text>
+    </view>
+    <view class="tab-bar-item active" bindtap="switchNav" data-name="食物盲盒">
+      <text class="icon-text">🎁</text>
+      <text>食物盲盒</text>
+    </view>
+    <view class="tab-bar-item" bindtap="switchNav" data-name="选择自由">
+      <text class="icon-text">✅</text>
+      <text>选择自由</text>
+    </view>
+  </view>
+</view>

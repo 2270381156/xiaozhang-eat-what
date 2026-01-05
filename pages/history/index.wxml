@@ -1,0 +1,27 @@
+<view class="container">
+  <view class="card add-box">
+    <text class="section-title">手动记录</text>
+    <view class="input-row">
+      <input class="input" placeholder="吃了啥？" value="{{inputName}}" bindinput="onNameInput" />
+      <input class="input price-input" type="digit" placeholder="¥" value="{{inputPrice}}" bindinput="onPriceInput" />
+      <button class="btn-mini" bindtap="addManual">记录</button>
+    </view>
+  </view>
+
+  <view class="history-list">
+    <text class="section-title" style="margin-left: 10rpx; margin-bottom: 20rpx; display:block;">历史足迹</text>
+    <block wx:for="{{historyList}}" wx:key="index">
+      <view class="card history-item">
+        <view class="left">
+          <text class="date">{{item.date}} {{item.time}}</text>
+          <text class="name">{{item.emoji || '🍽️'}} {{item.name}}</text>
+        </view>
+        <view class="right">
+          <text class="health" wx:if="{{item.healthScore}}">健康:{{item.healthScore}}</text>
+          <text class="price">¥{{item.price || '-'}}</text>
+        </view>
+      </view>
+    </block>
+    <view wx:if="{{historyList.length === 0}}" class="empty">暂无记录</view>
+  </view>
+</view>
